@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 const Services = lazy(() => import("./ServicesStack").then((m) => ({ default: m.ServicesStack })));
 const Sectors = lazy(() => import("./PhaseThree").then((m) => ({ default: m.Sectors })));
-const SelectedWork = lazy(() => import("./PhaseThree").then((m) => ({ default: m.SelectedWork })));
 const Marquee = lazy(() => import("./PhaseThree").then((m) => ({ default: m.Marquee })));
 const Way = lazy(() =>
   import("./PeoplecomWayCards").then((m) => ({ default: m.PeoplecomWayCards })),
@@ -17,7 +16,6 @@ export function BelowFold({ reduced }: { reduced: boolean }) {
     <Suspense fallback={null}>
       <Services />
       <Sectors reduced={reduced} />
-      <SelectedWork reduced={reduced} />
       <Marquee reduced={reduced} />
       <Way reduced={reduced} />
       <Proof reduced={reduced} />

@@ -1,10 +1,19 @@
 .pw-way {
   --pw-nav-height: clamp(56px, calc(5vw - 4px), 60px);
   position: relative;
-  padding: 80px 0;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0;
 }
 
 .pw-way-heading {
+  position: absolute;
+  top: calc(var(--pw-nav-height) + 24px);
+  right: 0;
+  left: 0;
+  z-index: 20;
   padding: 0 var(--margin);
 }
 
@@ -18,8 +27,10 @@
   justify-content: center;
   width: 100%;
   max-width: 1400px;
-  height: 650px;
-  margin: 100px auto;
+  height: min(560px, 58svh);
+  min-height: 400px;
+  margin: 0 auto;
+  transform: translateY(80px);
   overflow: visible;
   touch-action: pan-y;
 }
@@ -32,8 +43,8 @@
   flex-direction: column;
   align-items: stretch;
   gap: 20px;
-  width: 320px;
-  height: 460px;
+  width: 340px;
+  height: 480px;
   padding: 56px 24px 24px;
   overflow: visible;
   border-radius: 10px;
@@ -146,9 +157,38 @@
   transform: rotate(-4deg);
 }
 
+@media (min-width: 768px) and (max-height: 760px) {
+  .pw-card {
+    width: min(340px, 40svh);
+    height: auto;
+    aspect-ratio: 16 / 23;
+    gap: clamp(10px, 2svh, 16px);
+    padding: clamp(32px, 6svh, 56px) 20px 20px;
+  }
+
+  .pw-card-title {
+    font-size: clamp(1.7rem, 3.8svh, 2.2rem);
+  }
+
+  .pw-card-copy {
+    font-size: clamp(12px, 2.1svh, 15px);
+  }
+
+  .pw-card-media {
+    height: min(150px, 15svh);
+  }
+
+  .pw-card-sticker {
+    top: -28px;
+    right: 16px;
+    width: 88px;
+    height: 48px;
+  }
+}
+
 .pw-way[data-reduced="true"] .pw-cards-wrapper {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 320px));
+  grid-template-columns: repeat(2, minmax(0, 340px));
   justify-content: center;
   gap: 32px;
   height: auto;
@@ -164,7 +204,14 @@
 
 @media (max-width: 767px) {
   .pw-way {
+    display: block;
+    min-height: 0;
     padding: 56px 0;
+  }
+
+  .pw-way-heading {
+    position: relative;
+    top: auto;
   }
 
   .pw-cards-wrapper {
@@ -172,6 +219,7 @@
     height: min(620px, calc(100svh - var(--pw-nav-height) - 24px));
     min-height: 340px;
     margin: 32px auto 0;
+    transform: none;
   }
 
   .pw-way:not([data-mobile="true"]):not([data-reduced="true"]) .pw-cards-wrapper {

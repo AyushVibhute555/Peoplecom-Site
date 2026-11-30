@@ -1,0 +1,67 @@
+.bw-stage,
+.bw-static {
+  --bw-ink: var(--ink, #0a1418);
+  --bw-paper: var(--paper, #f3f0e8);
+  --bw-teal: var(--teal, #00a6be);
+}
+
+.bw-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background-color: var(--bw-ink);
+}
+
+.bw-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bw-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.5) 100%);
+}
+
+.bw-static {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.bw-static figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.bw-static img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  background-color: var(--bw-teal);
+}
+
+.bw-static figcaption {
+  margin-top: 10px;
+  color: var(--bw-paper);
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 900px) {
+  .bw-static {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .bw-static {
+    grid-template-columns: 1fr;
+  }
+}

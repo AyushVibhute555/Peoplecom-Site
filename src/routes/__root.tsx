@@ -16,6 +16,7 @@ import {ComingSoon} from '@/components/home/ComingSoon';
 import {PAGES} from '@/content/pages';
 import {Button} from '@/components/ui/button';
 import {usePausedTitle} from '@/hooks/usePausedTitle';
+import {SmoothScroll} from '@/components/home/SmoothScroll';
 
 function NotFoundComponent() {
   return <ComingSoon title={PAGES.notFound} line=""/>;
@@ -107,7 +108,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SmoothScroll>
+        <Outlet />
+      </SmoothScroll>
     </QueryClientProvider>
   );
 }
