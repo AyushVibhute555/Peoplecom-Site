@@ -3,7 +3,7 @@
   --pl-paper: #f3f0e8;
   --pl-teal: #00a6be;
   --pl-signal: #ff4b2b;
-  --pl-bg: var(--pl-ink);
+  --pl-bg: var(--pl-paper);
   --pl-ring-1: var(--pl-paper);
   --pl-ring-2: var(--pl-teal);
   --pl-ring-3: var(--pl-signal);

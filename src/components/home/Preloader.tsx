@@ -1,17 +1,16 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { FAVICON } from "@/content/media";
+import advertising from "@/assets/preloading/advertising.gif";
+import digitalMarketing from "@/assets/preloading/digital-marketing.gif";
+import filmShooting from "@/assets/preloading/film-shooting.gif";
+import laptop from "@/assets/preloading/laptop.gif";
 import "./Preloader.css";
 
-// Drop the four item images into public/preloader, or edit this object. Square transparent cutouts work best.
+// The four floating item placeholders use the supplied animated preloader GIFs.
 export const PRELOADER_CONFIG = {
   logo: FAVICON,
-  items: [
-    "/preloader/item-1.png",
-    "/preloader/item-2.png",
-    "/preloader/item-3.png",
-    "/preloader/item-4.png",
-  ],
+  items: [advertising, digitalMarketing, filmShooting, laptop],
   colors: {
     ink: "var(--ink, #0A1418)",
     paper: "var(--paper, #F3F0E8)",
